@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Compass Life OS</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --orange:  #F5A623;
+  --blue:    #1A3EBF;
+  --green:   #1FAF5A;
+  --yellow:  #E5B212;
+  --black:   #111111;
+  --white:   #FFFFFF;
+  --bg:      #F5F6F8;
+  --card:    #FFFFFF;
+  --border:  #E8EAED;
+  --muted:   #8A8F98;
+  --text:    #1A1A1A;
+  --r:       18px;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+}
+
+.shell {
+  width: 100%;
+  max-width: 430px;
+  background: var(--white);
+  min-height: 100vh;
+  position: relative;
+  box-shadow: 0 0 40px rgba(0,0,0,0.08);
+  padding-bottom: 80px;
+}
+
+/* ─── LOGIN ─────────────────────────────── */
+#loginScreen {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 40px 28px;
+}
+
+.l-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 52px;
+  letter-spacing: 4px;
+  color: var(--orange);
+  line-height: 1;
+}
+
+.l-tagline {
+  font-size: 12px;
+  color: var(--muted);
+  font-style: italic;
+  margin-top: 4px;
+  margin-bottom: 44px;
+}
+
+.l-heading {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 26px;
+  letter-spacing: 2px;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.l-sub {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 28px;
+  line-height: 1.5;
+}
+
+.l-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 7px;
+}
+
+.l-input {
+  width: 100%;
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 13px 15px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  color: var(--text);
+  outline: none;
+  margin-bottom: 16px;
+  transition: border-color 0.2s;
+}
+.l-input:focus { border-color: var(--orange); }
+.l-input::placeholder { color: var(--muted); }
+
+.l-btn {
+  width: 100%;
+  background: var(--orange);
+  color: var(--white);
+  border: none;
+  border-radius: 12px;
+  padding: 15px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 20px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  margin-top: 6px;
+  transition: opacity 0.2s;
+}
+.l-btn:active { opacity: 0.85; }
+
+.l-verse {
+  margin-top: 36px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--muted);
+  font-style: italic;
+  line-height: 1.7;
+  text-align: center;
+}
+.l-verse strong { color: var(--orange); font-style: normal; }
+
+/* ─── APP ────────────────────────────────── */
+#app { display: none; }
+
+/* TOPBAR */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 20px 10px;
+  position: sticky;
+  top: 0;
+  background: var(--white);
+  z-index: 100;
+  border-bottom: 1px solid var(--border);
+}
+
+.tb-left { display: flex; flex-direction: column; gap: 1px; }
+.tb-brand { font-family: 'Bebas Neue', sans-serif; font-size: 24px; letter-spacing: 2px; color: var(--orange); line-height: 1; }
+.tb-name { font-size: 11px; color: var(--muted); }
+
+.tb-right { display: flex; align-items: center; gap: 8px; }
+
+.streak-pill {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--bg);
+  padding: 6px 12px;
+  border-radius: 50px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--orange);
+}
+
+.logout-btn {
+  background: var(--bg);
+  border: none;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 7px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* TABS */
+.tabs {
+  display: flex;
+  gap: 6px;
+  padding: 12px 20px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  background: var(--white);
+}
+.tabs::-webkit-scrollbar { display: none; }
+
+.tab {
+  padding: 7px 16px;
+  border-radius: 50px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  border: none;
+  background: var(--bg);
+  color: var(--muted);
+  transition: all 0.2s;
+}
+.tab.active { background: var(--orange); color: var(--white); }
+
+/* PAGES */
+.page { display: none; padding: 16px 20px; animation: up 0.2s ease; }
+.page.active { display: block; }
+@keyframes up { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } }
+
+/* SLOGAN */
+.slogan {
+  font-size: 11px;
+  color: var(--muted);
+  text-align: center;
+  padding: 6px 20px 2px;
+  font-style: italic;
+}
+
+/* DATE */
+.today-label { font-size: 12px; color: var(--muted); margin-bottom: 2px; }
+.today-date { font-family: 'Bebas Neue', sans-serif; font-size: 26px; letter-spacing: 1px; color: var(--text); margin-bottom: 14px; }
+
+/* MOTIVATION */
+.mot-card {
+  background: var(--orange);
+  border-radius: var(--r);
+  padding: 20px;
+  margin-bottom: 18px;
+}
+.mot-label { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: rgba(0,0,0,0.35); margin-bottom: 7px; }
+.mot-text { font-size: 14px; font-weight: 500; color: var(--white); line-height: 1.55; }
+.mot-source { margin-top: 10px; font-size: 11px; font-weight: 700; color: rgba(0,0,0,0.3); }
+
+/* SECTION TITLE */
+.sec-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 18px;
+  letter-spacing: 1.5px;
+  color: var(--text);
+  margin: 18px 0 10px;
+}
+
+/* PILLAR CARDS */
+.pillars {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.p-card { border-radius: var(--r); padding: 15px; }
+.p-card.wisdom    { background: var(--blue); }
+.p-card.stature   { background: var(--green); }
+.p-card.holistic  { background: var(--yellow); }
+.p-card.community { background: var(--orange); }
+
+.p-icon { font-size: 20px; margin-bottom: 5px; }
+.p-name { font-family: 'Bebas Neue', sans-serif; font-size: 15px; letter-spacing: 1px; color: var(--white); }
+.p-card.holistic .p-name, .p-card.community .p-name { color: rgba(0,0,0,0.7); }
+.p-count { font-size: 11px; color: rgba(255,255,255,0.65); margin-top: 1px; }
+.p-card.holistic .p-count, .p-card.community .p-count { color: rgba(0,0,0,0.45); }
+.p-bar-bg { margin-top: 8px; height: 3px; background: rgba(255,255,255,0.25); border-radius: 2px; overflow: hidden; }
+.p-card.holistic .p-bar-bg, .p-card.community .p-bar-bg { background: rgba(0,0,0,0.12); }
+.p-bar-fill { height: 100%; background: white; border-radius: 2px; transition: width 0.5s; }
+.p-card.holistic .p-bar-fill, .p-card.community .p-bar-fill { background: rgba(0,0,0,0.3); }
+
+/* TASKS */
+.task-item {
+  background: var(--bg);
+  border-radius: var(--r);
+  padding: 14px 15px;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1.5px solid transparent;
+  transition: border-color 0.2s;
+}
+.task-item:hover { border-color: var(--border); }
+.task-item.done { opacity: 0.4; }
+
+.t-check {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  flex-shrink: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  transition: all 0.2s;
+}
+.t-check.done { border-color: var(--green); background: var(--green); color: white; }
+
+.t-info { flex: 1; min-width: 0; }
+.t-name { font-size: 14px; font-weight: 500; color: var(--text); line-height: 1.3; }
+.task-item.done .t-name { text-decoration: line-through; color: var(--muted); }
+.t-meta { display: flex; align-items: center; gap: 7px; margin-top: 3px; }
+.t-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.t-sub { font-size: 11px; color: var(--muted); }
+
+.t-del {
+  color: var(--border);
+  cursor: pointer;
+  font-size: 14px;
+  padding: 4px;
+  flex-shrink: 0;
+  transition: color 0.2s;
+}
+.t-del:hover { color: #e53935; }
+
+/* WEEK FILTER */
+.filter-row { display: flex; gap: 6px; margin-bottom: 10px; overflow-x: auto; scrollbar-width: none; }
+.filter-row::-webkit-scrollbar { display: none; }
+.f-btn {
+  padding: 5px 13px;
+  border-radius: 50px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  border: 1.5px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  transition: all 0.2s;
+}
+.f-btn.fa  { border-color: var(--text);   color: var(--text); }
+.f-btn.fw  { border-color: var(--blue);   color: var(--blue); }
+.f-btn.fs  { border-color: var(--green);  color: var(--green); }
+.f-btn.fh  { border-color: var(--yellow); color: var(--yellow); }
+.f-btn.fc  { border-color: var(--orange); color: var(--orange); }
+
+.day-group { margin-bottom: 18px; }
+.day-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+  padding-left: 2px;
+}
+.day-label.is-today { color: var(--orange); }
+
+/* ADD FORM */
+.form-card { background: var(--bg); border-radius: var(--r); padding: 20px; }
+
+.f-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 7px;
+}
+
+.f-input {
+  width: 100%;
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  color: var(--text);
+  outline: none;
+  margin-bottom: 14px;
+  transition: border-color 0.2s;
+}
+.f-input:focus { border-color: var(--orange); }
+.f-input::placeholder { color: var(--muted); }
+
+.pillar-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.p-btn {
+  padding: 10px 4px;
+  border-radius: 10px;
+  border: 2px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  transition: all 0.2s;
+}
+.p-btn span { font-size: 18px; }
+.p-btn.sw { border-color: var(--blue);   background: rgba(26,62,191,0.08);  color: var(--blue); }
+.p-btn.ss { border-color: var(--green);  background: rgba(31,175,90,0.08);  color: var(--green); }
+.p-btn.sh { border-color: var(--yellow); background: rgba(229,178,18,0.08); color: var(--yellow); }
+.p-btn.sc { border-color: var(--orange); background: rgba(245,166,35,0.08); color: var(--orange); }
+
+.day-pick { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+.d-btn {
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.d-btn.sel { border-color: var(--orange); background: rgba(245,166,35,0.1); color: var(--orange); }
+
+.time-row { display: flex; gap: 8px; margin-bottom: 14px; }
+.time-row .f-input { margin-bottom: 0; flex: 1; }
+
+.add-btn {
+  width: 100%;
+  background: var(--orange);
+  color: var(--white);
+  border: none;
+  border-radius: 12px;
+  padding: 15px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 20px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  margin-top: 2px;
+}
+.add-btn:active { opacity: 0.85; }
+
+/* PROGRESS */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.stat-box { background: var(--bg); border-radius: var(--r); padding: 16px 10px; text-align: center; }
+.stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 34px; color: var(--orange); line-height: 1; }
+.stat-lbl { font-size: 10px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin-top: 3px; }
+
+.prog-list { display: flex; flex-direction: column; gap: 10px; }
+.prog-box { background: var(--bg); border-radius: var(--r); padding: 16px; }
+.prog-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.prog-name { font-family: 'Bebas Neue', sans-serif; font-size: 17px; letter-spacing: 1px; }
+.prog-pct  { font-size: 20px; font-weight: 700; }
+.prog-bar  { height: 7px; background: var(--border); border-radius: 4px; overflow: hidden; }
+.prog-fill { height: 100%; border-radius: 4px; transition: width 0.5s; }
+.prog-sub  { display: flex; justify-content: space-between; margin-top: 6px; }
+.prog-stat { font-size: 11px; color: var(--muted); }
+
+/* REFLECT */
+.ref-card { background: var(--bg); border-radius: var(--r); padding: 18px; margin-bottom: 18px; }
+.ref-heading { font-family: 'Bebas Neue', sans-serif; font-size: 16px; letter-spacing: 1px; color: var(--orange); margin-bottom: 10px; }
+.ref-area {
+  width: 100%;
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  color: var(--text);
+  outline: none;
+  resize: none;
+  height: 80px;
+  margin-bottom: 10px;
+}
+.ref-area:focus { border-color: var(--orange); }
+.ref-area::placeholder { color: var(--muted); }
+.ref-save {
+  background: var(--orange);
+  color: var(--white);
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ref-entry { border-left: 2px solid var(--border); padding: 8px 12px; margin-bottom: 8px; }
+.ref-date { font-size: 10px; color: var(--muted); margin-bottom: 3px; }
+.ref-text { font-size: 13px; color: var(--text); line-height: 1.4; }
+
+/* EMPTY */
+.empty { text-align: center; padding: 28px 16px; color: var(--muted); font-size: 13px; line-height: 1.6; }
+.empty-icon { font-size: 34px; margin-bottom: 8px; }
+
+/* BOTTOM NAV */
+.nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 430px;
+  background: var(--white);
+  border-top: 1px solid var(--border);
+  display: flex;
+  z-index: 200;
+}
+.n-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 11px 4px;
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  border: none;
+  background: none;
+  transition: color 0.2s;
+}
+.n-icon { font-size: 20px; }
+.n-item.active { color: var(--orange); }
+
+/* TOAST */
+.toast {
+  position: fixed;
+  bottom: 90px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--black);
+  color: var(--white);
+  padding: 10px 22px;
+  border-radius: 50px;
+  font-size: 13px;
+  font-weight: 600;
+  z-index: 999;
+  opacity: 0;
+  transition: opacity 0.25s;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.toast.show { opacity: 1; }
+
+/* Desktop */
+@media (min-width: 768px) {
+  body { padding: 20px 0; align-items: flex-start; }
+  .shell { border-radius: 28px; min-height: auto; }
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<!-- ── LOGIN ── -->
+<div id="loginScreen">
+  <div class="l-logo">COMPASS</div>
+  <div class="l-tagline">"When Excellence is possible, good is not enough."</div>
+
+  <div class="l-heading">WELCOME BACK</div>
+  <div class="l-sub">Enter your details to access your personal planner.</div>
+
+  <label class="l-label">Your Name</label>
+  <input class="l-input" id="lName" type="text" placeholder="e.g. Biruk" maxlength="40" autocomplete="name">
+
+  <label class="l-label">Email Address</label>
+  <input class="l-input" id="lEmail" type="email" placeholder="you@example.com" autocomplete="email">
+
+  <button class="l-btn" onclick="login()">ENTER MY SYSTEM</button>
+
+  <div class="l-verse">
+    "And Jesus grew in wisdom and stature,<br>and in favor with God and man."<br>
+    <strong>Luke 2:52</strong>
+  </div>
+</div>
+
+<!-- ── APP ── -->
+<div id="app">
+
+  <div class="topbar">
+    <div class="tb-left">
+      <div class="tb-brand">COMPASS</div>
+      <div class="tb-name" id="tbName"></div>
+    </div>
+    <div class="tb-right">
+      <div class="streak-pill">🔥 <span id="streakNum">0</span></div>
+      <button class="logout-btn" onclick="logout()">LOGOUT</button>
+    </div>
+  </div>
+
+  <div class="slogan">"When Excellence is possible, good is not enough."</div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="go('home',this)">Home</button>
+    <button class="tab" onclick="go('add',this)">+ Add Task</button>
+    <button class="tab" onclick="go('progress',this)">Progress</button>
+    <button class="tab" onclick="go('reflect',this)">Reflect</button>
+  </div>
+
+  <!-- HOME -->
+  <div class="page active" id="page-home">
+    <div class="today-label">Today</div>
+    <div class="today-date" id="todayDate"></div>
+
+    <div class="mot-card">
+      <div class="mot-label">Today's 2:52 Word</div>
+      <div class="mot-text" id="motText"></div>
+      <div class="mot-source" id="motSrc"></div>
+    </div>
+
+    <div class="sec-title">YOUR PILLARS</div>
+    <div class="pillars">
+      <div class="p-card wisdom">
+        <div class="p-icon">🔵</div>
+        <div class="p-name">WISDOM</div>
+        <div class="p-count" id="wCount">0 tasks</div>
+        <div class="p-bar-bg"><div class="p-bar-fill" id="wBar" style="width:0%"></div></div>
+      </div>
+      <div class="p-card stature">
+        <div class="p-icon">🟢</div>
+        <div class="p-name">STATURE</div>
+        <div class="p-count" id="sCount">0 tasks</div>
+        <div class="p-bar-bg"><div class="p-bar-fill" id="sBar" style="width:0%"></div></div>
+      </div>
+      <div class="p-card holistic">
+        <div class="p-icon">🟡</div>
+        <div class="p-name">HOLISTIC</div>
+        <div class="p-count" id="hCount">0 tasks</div>
+        <div class="p-bar-bg"><div class="p-bar-fill" id="hBar" style="width:0%"></div></div>
+      </div>
+      <div class="p-card community">
+        <div class="p-icon">🟠</div>
+        <div class="p-name">COMMUNITY</div>
+        <div class="p-count" id="cCount">0 tasks</div>
+        <div class="p-bar-bg"><div class="p-bar-fill" id="cBar" style="width:0%"></div></div>
+      </div>
+    </div>
+
+    <div class="sec-title">TODAY'S TASKS</div>
+    <div id="todayList"></div>
+
+    <div class="sec-title" style="margin-top:24px">THIS WEEK</div>
+    <div class="filter-row">
+      <button class="f-btn fa" onclick="setFilter('all',this)">All</button>
+      <button class="f-btn" onclick="setFilter('wisdom',this)">🔵 Wisdom</button>
+      <button class="f-btn" onclick="setFilter('stature',this)">🟢 Stature</button>
+      <button class="f-btn" onclick="setFilter('holistic',this)">🟡 Holistic</button>
+      <button class="f-btn" onclick="setFilter('community',this)">🟠 Community</button>
+    </div>
+    <div id="weekList"></div>
+  </div>
+
+  <!-- ADD TASK -->
+  <div class="page" id="page-add">
+    <div class="form-card">
+      <label class="f-label">Task Name</label>
+      <input class="f-input" id="tName" type="text" placeholder="What do you want to accomplish?" maxlength="80">
+
+      <label class="f-label">Pillar</label>
+      <div class="pillar-row">
+        <button class="p-btn" id="pb-wisdom"    onclick="pickPillar('wisdom')"><span>🔵</span>WISDOM</button>
+        <button class="p-btn" id="pb-stature"   onclick="pickPillar('stature')"><span>🟢</span>STATURE</button>
+        <button class="p-btn" id="pb-holistic"  onclick="pickPillar('holistic')"><span>🟡</span>HOLISTIC</button>
+        <button class="p-btn" id="pb-community" onclick="pickPillar('community')"><span>🟠</span>COMMUNITY</button>
+      </div>
+
+      <label class="f-label">Day</label>
+      <div class="day-pick">
+        <button class="d-btn" onclick="pickDay('Mon',this)">Mon</button>
+        <button class="d-btn" onclick="pickDay('Tue',this)">Tue</button>
+        <button class="d-btn" onclick="pickDay('Wed',this)">Wed</button>
+        <button class="d-btn" onclick="pickDay('Thu',this)">Thu</button>
+        <button class="d-btn" onclick="pickDay('Fri',this)">Fri</button>
+        <button class="d-btn" onclick="pickDay('Sat',this)">Sat</button>
+        <button class="d-btn" onclick="pickDay('Sun',this)">Sun</button>
+      </div>
+
+      <label class="f-label">Date &amp; Time (optional)</label>
+      <div class="time-row">
+        <input class="f-input" id="tDate" type="date">
+        <input class="f-input" id="tTime" type="time">
+      </div>
+
+      <button class="add-btn" onclick="addTask()">ADD TASK</button>
+    </div>
+  </div>
+
+  <!-- PROGRESS -->
+  <div class="page" id="page-progress">
+    <div class="stats-row">
+      <div class="stat-box"><div class="stat-num" id="pDone">0</div><div class="stat-lbl">Done</div></div>
+      <div class="stat-box"><div class="stat-num" id="pTotal">0</div><div class="stat-lbl">Total</div></div>
+      <div class="stat-box"><div class="stat-num" id="pStreak">0</div><div class="stat-lbl">Streak</div></div>
+    </div>
+    <div class="sec-title">PILLAR BALANCE</div>
+    <div class="prog-list" id="progList"></div>
+  </div>
+
+  <!-- REFLECT -->
+  <div class="page" id="page-reflect">
+    <div class="sec-title">DAILY REFLECTION</div>
+    <div class="ref-card">
+      <div class="ref-heading">TONIGHT'S CHECK-IN</div>
+      <textarea class="ref-area" id="refText" placeholder="What did today teach you?"></textarea>
+      <button class="ref-save" onclick="saveRef()">Save</button>
+    </div>
+    <div class="sec-title">PAST REFLECTIONS</div>
+    <div id="refList"></div>
+  </div>
+
+  <nav class="nav">
+    <button class="n-item active" onclick="go('home',null,this)"><span class="n-icon">🏠</span>Home</button>
+    <button class="n-item" onclick="go('add',null,this)"><span class="n-icon">➕</span>Add</button>
+    <button class="n-item" onclick="go('progress',null,this)"><span class="n-icon">📊</span>Progress</button>
+    <button class="n-item" onclick="go('reflect',null,this)"><span class="n-icon">✍️</span>Reflect</button>
+  </nav>
+
+</div><!-- /app -->
+</div><!-- /shell -->
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ── CONSTANTS ── */
+const MOTS = [
+  {t:"And Jesus grew in wisdom and stature, and in favor with God and man.", s:"Luke 2:52"},
+  {t:"When Excellence is possible, good is not enough. Today, choose excellence.", s:"Compass Values"},
+  {t:"Commit to the LORD whatever you do, and he will establish your plans.", s:"Proverbs 16:3"},
+  {t:"The seed you plant in discipline today is the harvest you celebrate tomorrow.", s:"Compass Values"},
+  {t:"Whatever you do, work at it with all your heart, as working for the Lord.", s:"Colossians 3:23"},
+  {t:"Small disciplines repeated with consistency lead to great achievements.", s:"Compass Values"},
+  {t:"For I know the plans I have for you — plans to prosper you and not to harm you.", s:"Jeremiah 29:11"},
+  {t:"You were not built for a small life. Grow in every dimension.", s:"Compass Values"},
+  {t:"Be strong and courageous. Do not be afraid. The LORD your God is with you.", s:"Joshua 1:9"},
+  {t:"Discipline is the bridge between where you are and who you are called to become.", s:"Compass Values"},
+  {t:"Let all that you do be done in love.", s:"1 Corinthians 16:14"},
+  {t:"Your consistency today is someone else's inspiration tomorrow.", s:"Compass Values"},
+  {t:"Do not merely listen to the word — do what it says.", s:"James 1:22"},
+  {t:"Excellence is not a destination. It is the standard you hold every single day.", s:"Compass Values"}
+];
+
+const PC = {wisdom:'#1A3EBF', stature:'#1FAF5A', holistic:'#E5B212', community:'#F5A623'};
+const DAYS_ORDER = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+
+let curUser = '';
+let selPillar = '';
+let selDay = '';
+let curFilter = 'all';
+
+/* ── STORAGE ── */
+function key() {
+  return 'cx_' + curUser.replace(/[^a-z0-9]/gi, '_').toLowerCase();
+}
+function load() {
+  try { return JSON.parse(localStorage.getItem(key()) || '{"tasks":[],"reflections":[],"streak":0,"lastActive":""}'); }
+  catch(e) { return {tasks:[], reflections:[], streak:0, lastActive:''}; }
+}
+function save(d) {
+  localStorage.setItem(key(), JSON.stringify(d));
+}
+
+/* ── LOGIN / LOGOUT ── */
+function login() {
+  const name  = document.getElementById('lName').value.trim();
+  const email = document.getElementById('lEmail').value.trim();
+  if (!name)                    { pop('Enter your name');         return; }
+  if (!email || !email.includes('@')) { pop('Enter a valid email'); return; }
+  localStorage.setItem('cx_sess', JSON.stringify({name, email}));
+  curUser = email;
+  boot(name);
+}
+
+function logout() {
+  localStorage.removeItem('cx_sess');
+  curUser = '';
+  document.getElementById('app').style.display = 'none';
+  document.getElementById('loginScreen').style.display = 'flex';
+}
+
+function boot(name) {
+  document.getElementById('loginScreen').style.display = 'none';
+  document.getElementById('app').style.display = 'block';
+  document.getElementById('tbName').textContent = name;
+  syncStreak();
+  showMot();
+  renderHome();
+  autoPickToday();
+}
+
+/* ── STREAK ── */
+function syncStreak() {
+  const d = load();
+  const today = new Date().toDateString();
+  const yest  = new Date(Date.now() - 86400000).toDateString();
+  if (d.lastActive === today) { setStreak(d.streak); return; }
+  if (d.lastActive === yest)  d.streak = (d.streak || 0) + 1;
+  else if (d.lastActive && d.lastActive !== today) d.streak = 0;
+  d.lastActive = today;
+  save(d);
+  setStreak(d.streak);
+}
+function setStreak(n) {
+  document.getElementById('streakNum').textContent = n || 0;
+}
+
+/* ── NAVIGATION ── */
+function go(name, tabEl, navEl) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  if (tabEl) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    tabEl.classList.add('active');
+  }
+  if (navEl) {
+    document.querySelectorAll('.n-item').forEach(n => n.classList.remove('active'));
+    navEl.classList.add('active');
+  }
+  if (name === 'home')     renderHome();
+  if (name === 'progress') renderProg();
+  if (name === 'reflect')  renderRefs();
+}
+
+/* ── MOTIVATION ── */
+function showMot() {
+  const m = MOTS[new Date().getDate() % MOTS.length];
+  document.getElementById('motText').textContent = m.t;
+  document.getElementById('motSrc').textContent  = '— ' + m.s;
+}
+
+/* ── HOME ── */
+function renderHome() {
+  const d = load();
+  const today = todayDay();
+
+  document.getElementById('todayDate').textContent =
+    new Date().toLocaleDateString('en-US', {weekday:'long', month:'long', day:'numeric'});
+
+  setStreak(d.streak);
+
+  // Pillars
+  ['wisdom','stature','holistic','community'].forEach(p => {
+    const all  = d.tasks.filter(t => t.pillar === p);
+    const done = all.filter(t => t.done).length;
+    const pct  = all.length ? Math.round((done / all.length) * 100) : 0;
+    const prefix = p[0];
+    document.getElementById(prefix + 'Count').textContent = all.length + ' task' + (all.length !== 1 ? 's' : '');
+    document.getElementById(prefix + 'Bar').style.width = pct + '%';
+  });
+
+  // Today's tasks
+  const todayTasks = d.tasks.filter(t => t.day === today);
+  const tl = document.getElementById('todayList');
+  tl.innerHTML = todayTasks.length
+    ? todayTasks.map(taskHTML).join('')
+    : '<div class="empty"><div class="empty-icon">📋</div>No tasks for today.<br>Tap <b>+ Add Task</b> to begin.</div>';
+
+  // Week
+  renderWeek(d);
+}
+
+function renderWeek(d) {
+  d = d || load();
+  const today = todayDay();
+  let html = '';
+  DAYS_ORDER.forEach(day => {
+    let tasks = d.tasks.filter(t => t.day === day);
+    if (curFilter !== 'all') tasks = tasks.filter(t => t.pillar === curFilter);
+    if (!tasks.length) return;
+    html += `<div class="day-group">
+      <div class="day-label ${day === today ? 'is-today' : ''}">${day}${day === today ? ' — TODAY' : ''}</div>
+      ${tasks.map(taskHTML).join('')}
+    </div>`;
+  });
+  document.getElementById('weekList').innerHTML = html ||
+    '<div class="empty"><div class="empty-icon">🗓️</div>No tasks yet.<br>Add tasks to build your week.</div>';
+}
+
+function setFilter(f, btn) {
+  curFilter = f;
+  document.querySelectorAll('.f-btn').forEach(b => {
+    b.className = 'f-btn';
+  });
+  const cls = {all:'fa', wisdom:'fw', stature:'fs', holistic:'fh', community:'fc'};
+  btn.classList.add(cls[f]);
+  renderWeek();
+}
+
+/* ── TASK HTML ── */
+function taskHTML(t) {
+  const col = PC[t.pillar] || '#888';
+  const parts = [cap(t.pillar)];
+  if (t.date) parts.push(fmtDate(t.date));
+  if (t.time) parts.push(fmtTime(t.time));
+  parts.push(t.day);
+  return `<div class="task-item ${t.done ? 'done' : ''}" id="ti-${t.id}">
+    <div class="t-check ${t.done ? 'done' : ''}" onclick="toggle('${t.id}')">${t.done ? '✓' : ''}</div>
+    <div class="t-info">
+      <div class="t-name">${t.name}</div>
+      <div class="t-meta">
+        <div class="t-dot" style="background:${col}"></div>
+        <div class="t-sub">${parts.join(' · ')}</div>
+      </div>
+    </div>
+    <div class="t-del" onclick="del('${t.id}')">✕</div>
+  </div>`;
+}
+
+/* ── ADD TASK ── */
+function pickPillar(p) {
+  selPillar = p;
+  ['wisdom','stature','holistic','community'].forEach(x => {
+    document.getElementById('pb-' + x).className = 'p-btn';
+  });
+  const cls = {wisdom:'sw', stature:'ss', holistic:'sh', community:'sc'};
+  document.getElementById('pb-' + p).classList.add(cls[p]);
+}
+
+function pickDay(day, btn) {
+  selDay = day;
+  document.querySelectorAll('.d-btn').forEach(b => b.classList.remove('sel'));
+  btn.classList.add('sel');
+}
+
+function addTask() {
+  const name = document.getElementById('tName').value.trim();
+  const date = document.getElementById('tDate').value;
+  const time = document.getElementById('tTime').value;
+
+  if (!name)      { pop('Enter a task name'); return; }
+  if (!selPillar) { pop('Choose a pillar');   return; }
+  if (!selDay)    { pop('Choose a day');      return; }
+
+  const d = load();
+  d.tasks.push({
+    id: Date.now().toString(),
+    name, pillar: selPillar,
+    day: selDay, date, time,
+    done: false, doneDate: null
+  });
+  save(d);
+
+  // Reset form
+  document.getElementById('tName').value = '';
+  document.getElementById('tDate').value = '';
+  document.getElementById('tTime').value = '';
+  selPillar = '';
+  ['wisdom','stature','holistic','community'].forEach(x => {
+    document.getElementById('pb-' + x).className = 'p-btn';
+  });
+
+  pop('Task added ✓');
+  go('home', document.querySelector('.tab'));
+}
+
+/* ── TOGGLE / DELETE ── */
+function toggle(id) {
+  const d = load();
+  const t = d.tasks.find(x => x.id === id);
+  if (!t) return;
+  t.done = !t.done;
+  t.doneDate = t.done ? new Date().toDateString() : null;
+  if (t.done) {
+    d.streak = (d.streak || 0) + 1;
+    d.lastActive = new Date().toDateString();
+  }
+  save(d);
+  setStreak(d.streak);
+  const pg = document.querySelector('.page.active').id;
+  if (pg === 'page-home')     renderHome();
+  if (pg === 'page-progress') renderProg();
+  if (t.done) pop('Task complete 🔥');
+}
+
+function del(id) {
+  const d = load();
+  d.tasks = d.tasks.filter(t => t.id !== id);
+  save(d);
+  const pg = document.querySelector('.page.active').id;
+  if (pg === 'page-home')     renderHome();
+  if (pg === 'page-progress') renderProg();
+  pop('Task removed');
+}
+
+/* ── PROGRESS ── */
+function renderProg() {
+  const d = load();
+  const done = d.tasks.filter(t => t.done).length;
+  document.getElementById('pDone').textContent   = done;
+  document.getElementById('pTotal').textContent  = d.tasks.length;
+  document.getElementById('pStreak').textContent = d.streak || 0;
+
+  const pillars = [
+    {k:'wisdom',    l:'WISDOM',    c:'#1A3EBF'},
+    {k:'stature',   l:'STATURE',   c:'#1FAF5A'},
+    {k:'holistic',  l:'HOLISTIC',  c:'#E5B212'},
+    {k:'community', l:'COMMUNITY', c:'#F5A623'}
+  ];
+
+  document.getElementById('progList').innerHTML = pillars.map(p => {
+    const pt  = d.tasks.filter(t => t.pillar === p.k);
+    const pd  = pt.filter(t => t.done).length;
+    const pct = pt.length ? Math.round((pd / pt.length) * 100) : 0;
+    return `<div class="prog-box">
+      <div class="prog-head">
+        <div class="prog-name" style="color:${p.c}">${p.l}</div>
+        <div class="prog-pct"  style="color:${p.c}">${pct}%</div>
+      </div>
+      <div class="prog-bar">
+        <div class="prog-fill" style="width:${pct}%;background:${p.c}"></div>
+      </div>
+      <div class="prog-sub">
+        <span class="prog-stat">${pd} of ${pt.length} done</span>
+        <span class="prog-stat">${pt.length - pd} remaining</span>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+/* ── REFLECT ── */
+function saveRef() {
+  const text = document.getElementById('refText').value.trim();
+  if (!text) { pop('Write something first'); return; }
+  const d = load();
+  if (!d.reflections) d.reflections = [];
+  d.reflections.unshift({
+    id: Date.now().toString(),
+    text,
+    date: new Date().toLocaleDateString('en-US', {weekday:'short', month:'short', day:'numeric'})
+  });
+  save(d);
+  document.getElementById('refText').value = '';
+  pop('Reflection saved ✓');
+  renderRefs();
+}
+
+function renderRefs() {
+  const d = load();
+  const list = d.reflections || [];
+  document.getElementById('refList').innerHTML = list.length
+    ? list.map(r => `<div class="ref-entry"><div class="ref-date">${r.date}</div><div class="ref-text">${r.text}</div></div>`).join('')
+    : '<div class="empty"><div class="empty-icon">✍️</div>No reflections yet.<br>Your first check-in starts your growth.</div>';
+}
+
+/* ── HELPERS ── */
+function todayDay() { return ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][new Date().getDay()]; }
+function fmtTime(t) { if (!t) return ''; const [h,m] = t.split(':'); const hr = parseInt(h); return `${hr%12||12}:${m} ${hr>=12?'PM':'AM'}`; }
+function fmtDate(d) { if (!d) return ''; return new Date(d).toLocaleDateString('en-US', {month:'short', day:'numeric'}); }
+function cap(s)     { return s ? s.charAt(0).toUpperCase() + s.slice(1) : ''; }
+function pop(msg)   { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2000); }
+
+function autoPickToday() {
+  const today = todayDay();
+  document.querySelectorAll('.d-btn').forEach(b => {
+    if (b.textContent === today) { b.classList.add('sel'); selDay = today; }
+  });
+}
+
+/* ── INIT ── */
+(function init() {
+  const s = localStorage.getItem('cx_sess');
+  if (s) {
+    try {
+      const {name, email} = JSON.parse(s);
+      curUser = email;
+      boot(name);
+      return;
+    } catch(e) {}
+  }
+  document.getElementById('loginScreen').style.display = 'flex';
+})();
+</script>
+</body>
+</html>
